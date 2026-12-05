@@ -17,7 +17,9 @@ class $modify(MyGarageLayer, GJGarageLayer) {
 
     static void onModify(auto& self) {
         (void)self.setHookPriority("GJGarageLayer::onSelect", Priority::Replace);
+#if !defined(GEODE_IS_IOS)
         (void)self.setHookPriority("GJGarageLayer::onSpecial", Priority::Replace);
+#endif
     }
 
     void on2PToggle(CCObject* sender) {
@@ -314,6 +316,7 @@ class $modify(MyGarageLayer, GJGarageLayer) {
         m_fields->player2->updateColors();
     }
 
+#if !defined(GEODE_IS_IOS)
     void onSpecial(CCObject* sender) {
         if (SDI_GET_VALUE(bool, "2pselected", false)) {
             SDI_SET_VALUE(bool, "deathexplode", static_cast<CCMenuItemToggler*>(sender)->isOn());
@@ -321,6 +324,7 @@ class $modify(MyGarageLayer, GJGarageLayer) {
             GJGarageLayer::onSpecial(sender);
         }
     }
+#endif
 
     bool init() {
         SDI_SET_VALUE(bool, "2pselected", false);
