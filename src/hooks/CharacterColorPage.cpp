@@ -1,11 +1,12 @@
 #include "Macros.hpp"
 #include <Geode/Geode.hpp>
+#include <Geode/ui/Label.hpp>
 #include <Geode/modify/CharacterColorPage.hpp>
 using namespace geode::prelude;
 
 class $modify(MyCharacterColorPage, CharacterColorPage) {
     struct Fields {
-        CCLabelBMFont* m_pLabel;
+        geode::Label* m_pLabel;
     };
 
     static void onModify(auto& self) {
@@ -45,7 +46,7 @@ class $modify(MyCharacterColorPage, CharacterColorPage) {
             // honestly i might jus be stupid
             m_glowToggler->toggle(!SDI_GET_VALUE(bool, "glow", false));
 
-            m_fields->m_pLabel = CCLabelBMFont::create("P2", "bigFont.fnt");
+            m_fields->m_pLabel = geode::Label::create("P2", "bigFont.fnt");
             m_fields->m_pLabel->retain();
             m_fields->m_pLabel->setScale(0.3f);
             m_fields->m_pLabel->setAnchorPoint({1.f, 1.f});
@@ -56,9 +57,9 @@ class $modify(MyCharacterColorPage, CharacterColorPage) {
                 static_cast<CCNode*>(m_cursors->objectAtIndex(0))->getContentWidth() - 2.5f,
                 static_cast<CCNode*>(m_cursors->objectAtIndex(0))->getContentHeight() - 1.f
             });
-            
+
         } else {
-            m_fields->m_pLabel = CCLabelBMFont::create("P1", "bigFont.fnt");
+            m_fields->m_pLabel = geode::Label::create("P1", "bigFont.fnt");
             m_fields->m_pLabel->retain();
             m_fields->m_pLabel->setScale(0.3f);
             m_fields->m_pLabel->setAnchorPoint({0.f, 1.f});
@@ -192,7 +193,7 @@ class $modify(MyCharacterColorPage, CharacterColorPage) {
                 icon->setSecondColor(GM->colorForIdx(color2));
                 if (colorglow == -1)
                   icon->enableCustomGlowColor(GM->colorForIdx(color2));
-                else 
+                else
                   icon->enableCustomGlowColor(GM->colorForIdx(colorglow));
                 icon->m_hasGlowOutline = SDI_GET_VALUE(bool, "glow", false);
                 icon->updateColors();
@@ -200,7 +201,7 @@ class $modify(MyCharacterColorPage, CharacterColorPage) {
         }
     }
 
-    
+
     void onExit() {
         CharacterColorPage::onExit();
 

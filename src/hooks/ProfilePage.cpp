@@ -1,5 +1,6 @@
 #include "Macros.hpp"
 #include <Geode/Geode.hpp>
+#include <Geode/ui/Label.hpp>
 #include <Geode/modify/ProfilePage.hpp>
 
 using namespace geode::prelude;
@@ -310,7 +311,7 @@ class $modify(MyProfilePage, ProfilePage) {
                 menu->setContentHeight(menu->getContentHeight()*2);
                 menu->setPositionY(menu->getPositionY() - menu->getContentHeight()/4);
 
-                auto label = CCLabelBMFont::create("2P", "bigFont.fnt");
+                auto label = geode::Label::create("2P", "bigFont.fnt");
                 auto sprite2POff = CircleButtonSprite::create(label, CircleBaseColor::Green, CircleBaseSize::Medium);
                 sprite2POff->setScale(0.7f);
                 auto sprite2POn = CircleButtonSprite::create(label, CircleBaseColor::Cyan, CircleBaseSize::Medium);

@@ -1,5 +1,6 @@
 #include "Macros.hpp"
 #include <Geode/Geode.hpp>
+#include <Geode/ui/Label.hpp>
 #include <Geode/modify/GJGarageLayer.hpp>
 
 using namespace geode::prelude;
@@ -345,7 +346,7 @@ class $modify(MyGarageLayer, GJGarageLayer) {
         this->addChild(m_fields->m_cursor3, 101);
         this->addChild(m_fields->m_cursor4, 101);
 
-        auto c1Label = CCLabelBMFont::create("P1", "bigFont.fnt");
+        auto c1Label = geode::Label::create("P1", "bigFont.fnt");
         c1Label->setScale(0.3f);
         c1Label->setAnchorPoint({0.f, 1.f});
         c1Label->setColor({255, 255, 0});
@@ -353,7 +354,7 @@ class $modify(MyGarageLayer, GJGarageLayer) {
         m_cursor1->addChild(c1Label);
         c1Label->setPosition({2.5f, m_cursor1->getContentHeight() - 1.f});
 
-        auto c2Label = CCLabelBMFont::create("P1", "bigFont.fnt");
+        auto c2Label = geode::Label::create("P1", "bigFont.fnt");
         c2Label->setScale(0.3f);
         c2Label->setAnchorPoint({0.f, 1.f});
         c2Label->setColor({255, 255, 0});
@@ -361,7 +362,7 @@ class $modify(MyGarageLayer, GJGarageLayer) {
         m_cursor2->addChild(c2Label);
         c2Label->setPosition({2.5f, m_cursor2->getContentHeight() - 1.f});
 
-        auto c3Label = CCLabelBMFont::create("P2", "bigFont.fnt");
+        auto c3Label = geode::Label::create("P2", "bigFont.fnt");
         c3Label->setScale(0.3f);
         c3Label->setAnchorPoint({1.f, 1.f});
         c3Label->setColor({0, 255, 255});
@@ -369,7 +370,7 @@ class $modify(MyGarageLayer, GJGarageLayer) {
         m_fields->m_cursor3->addChild(c3Label);
         c3Label->setPosition({m_fields->m_cursor3->getContentWidth() - 2.5f, m_fields->m_cursor3->getContentHeight() - 1.f});
 
-        auto c4Label = CCLabelBMFont::create("P2", "bigFont.fnt");
+        auto c4Label = geode::Label::create("P2", "bigFont.fnt");
         c4Label->setScale(0.3f);
         c4Label->setAnchorPoint({1.f, 1.f});
         c4Label->setColor({0, 255, 255});
