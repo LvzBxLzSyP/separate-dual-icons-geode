@@ -12,8 +12,6 @@ class $modify(MyProfilePage, ProfilePage) {
     };
 
     void toggleShip(CCObject* sender) {
-        ProfilePage::toggleShip(sender);
-
         auto ship = static_cast<SimplePlayer*>(static_cast<CCMenuItemSprite*>(sender)->getNormalImage());
         auto GM = GameManager::get();
 
